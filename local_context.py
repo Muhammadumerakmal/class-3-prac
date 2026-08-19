@@ -17,9 +17,11 @@ from dataclasses import dataclass
 
 from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel, Runner, RunContextWrapper, function_tool
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 client = AsyncOpenAI(
     api_key=os.getenv("GEMINI_API_KEY"),
@@ -48,7 +50,7 @@ async def fetch_user_location(wrapper: RunContextWrapper[UserInfo]) -> str:
 
 
 async def main() -> None:
-    print("fetch_user_age params_json_schema:", fetch_user_age.params_json_schema)
+    console.print("fetch_user_age params_json_schema:", fetch_user_age.params_json_schema)
 
     user_info = UserInfo(name="Ali", uid=123)
 
@@ -63,7 +65,7 @@ async def main() -> None:
         input="What is the age of the user, and where are they from?",
         context=user_info,
     )
-    print(result.final_output)
+    console.print(result.final_output)
 
 
 if __name__ == "__main__":

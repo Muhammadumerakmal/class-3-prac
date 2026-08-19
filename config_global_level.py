@@ -19,9 +19,11 @@ from agents import (
     set_tracing_disabled,
 )
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 set_tracing_disabled(True)
 set_default_openai_api("chat_completions")
@@ -41,4 +43,4 @@ agent = Agent(
 
 if __name__ == "__main__":
     result = Runner.run_sync(agent, "In one sentence, what is global-level model config?")
-    print(result.final_output)
+    console.print(result.final_output)

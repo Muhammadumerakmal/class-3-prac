@@ -13,9 +13,12 @@ import sys
 
 from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel, Runner
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
+from rich.markdown import Markdown
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 external_client = AsyncOpenAI(
     api_key=os.getenv("GEMINI_API_KEY"),
@@ -31,4 +34,5 @@ agent = Agent(name="Assistant", model=llm_model)
 
 if __name__ == "__main__":
     result = Runner.run_sync(agent, "Welcome and motivate me to learn Agentic AI.")
-    print("AGENT RESPONSE:", result.final_output)
+    console.rule("[bold]Agent Response[/]")
+    console.print(Markdown(result.final_output))

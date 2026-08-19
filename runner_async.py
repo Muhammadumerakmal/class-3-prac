@@ -15,9 +15,11 @@ import sys
 
 from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel, Runner
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 
 def build_agent() -> Agent:
@@ -35,8 +37,8 @@ def build_agent() -> Agent:
 async def run_single() -> None:
     agent = build_agent()
     result = await Runner.run(agent, "Tell me about recursion in programming.")
-    print("--- single run ---")
-    print(result.final_output)
+    console.rule("single run")
+    console.print(result.final_output)
 
 
 async def run_concurrent() -> None:
@@ -45,9 +47,9 @@ async def run_concurrent() -> None:
         Runner.run(agent, "What is Python?"),
         Runner.run(agent, "What is an AI agent?"),
     )
-    print("\n--- concurrent run (asyncio.gather) ---")
+    console.rule("concurrent run (asyncio.gather)")
     for r in results:
-        print(r.final_output)
+        console.print(r.final_output)
 
 
 if __name__ == "__main__":

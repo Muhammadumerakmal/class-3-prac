@@ -14,9 +14,11 @@ import sys
 
 from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel, Runner, set_tracing_disabled
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 # OpenAI's tracing dashboard expects an OpenAI key; disable it since we're on Gemini.
 set_tracing_disabled(True)
@@ -34,4 +36,4 @@ agent = Agent(
 
 if __name__ == "__main__":
     result = Runner.run_sync(agent, "In one sentence, what is agent-level model config?")
-    print(result.final_output)
+    console.print(result.final_output)

@@ -9,9 +9,12 @@ import sys
 
 from agents import Agent, Runner
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
+from rich.markdown import Markdown
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 agent = Agent(
     name="Assistant",
@@ -20,4 +23,4 @@ agent = Agent(
 
 if __name__ == "__main__":
     result = Runner.run_sync(agent, "Write a haiku about recursion in programming.")
-    print(result.final_output)
+    console.print(Markdown(result.final_output))

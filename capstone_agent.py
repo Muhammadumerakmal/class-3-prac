@@ -12,9 +12,12 @@ import sys
 
 from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel, Runner, function_tool
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
+from rich.table import Table
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 client = AsyncOpenAI(
     api_key=os.getenv("GEMINI_API_KEY"),
@@ -62,12 +65,17 @@ TEST_PROMPTS = [
 
 
 async def main() -> None:
+    table = Table(title="Capstone Agent — tool selection", show_lines=True)
+    table.add_column("Prompt", overflow="fold")
+    table.add_column("Tools called")
+    table.add_column("Answer", overflow="fold")
+
     for prompt in TEST_PROMPTS:
         result = await Runner.run(agent, prompt)
         tools_called = [item.tool_name for item in result.new_items if item.type == "tool_call_item"]
-        print(f"Q: {prompt}")
-        print(f"Tools called: {tools_called or 'none'}")
-        print(f"A: {result.final_output}\n")
+        table.add_row(prompt, ", ".join(tools_called) or "none", result.final_output)
+
+    console.print(table)
 
 
 if __name__ == "__main__":

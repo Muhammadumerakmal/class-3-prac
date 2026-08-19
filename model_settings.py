@@ -16,9 +16,11 @@ import sys
 
 from agents import Agent, AsyncOpenAI, ModelSettings, OpenAIChatCompletionsModel, Runner, function_tool
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 client = AsyncOpenAI(
     api_key=os.getenv("GEMINI_API_KEY"),
@@ -42,8 +44,8 @@ def demo_temperature() -> None:
             model=llm_model,
             model_settings=ModelSettings(temperature=temperature),
         )
-        print(f"\ntemperature={temperature}:")
-        print(Runner.run_sync(agent, question).final_output)
+        console.rule(f"temperature={temperature}")
+        console.print(Runner.run_sync(agent, question).final_output)
 
 
 def demo_tool_choice() -> None:
@@ -56,8 +58,8 @@ def demo_tool_choice() -> None:
             tools=[calculate_area],
             model_settings=ModelSettings(tool_choice=choice),
         )
-        print(f"\ntool_choice={choice}:")
-        print(Runner.run_sync(agent, question).final_output)
+        console.rule(f"tool_choice={choice}")
+        console.print(Runner.run_sync(agent, question).final_output)
 
 
 def demo_max_tokens() -> None:
@@ -67,8 +69,8 @@ def demo_max_tokens() -> None:
         model=llm_model,
         model_settings=ModelSettings(temperature=0.2, max_tokens=100),
     )
-    print("\nmax_tokens=100:")
-    print(Runner.run_sync(brief_agent, "Explain how neural networks learn.").final_output)
+    console.rule("max_tokens=100")
+    console.print(Runner.run_sync(brief_agent, "Explain how neural networks learn.").final_output)
 
 
 if __name__ == "__main__":

@@ -13,9 +13,11 @@ import sys
 
 from agents import Agent, AsyncOpenAI, OpenAIChatCompletionsModel, Runner, function_tool
 from dotenv import load_dotenv, find_dotenv
+from rich.console import Console
 
 load_dotenv(find_dotenv())
 sys.stdout.reconfigure(encoding="utf-8")  # Windows' default console codepage can't print emoji
+console = Console()
 
 client = AsyncOpenAI(
     api_key=os.getenv("GEMINI_API_KEY"),
@@ -45,4 +47,4 @@ agent = Agent(
 
 if __name__ == "__main__":
     result = Runner.run_sync(agent, "What's 42 plus 58, and what's the weather in Lahore?")
-    print(result.final_output)
+    console.print(result.final_output)
