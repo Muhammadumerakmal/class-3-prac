@@ -1,0 +1,13 @@
+[project]
+name = "hello-agent"
+version = "0.1.0"
+description = "OpenAI Agents SDK fundamentals — Parts 0-8 of the class-3 guide"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai-agents",
+    "python-dotenv",
+]
+
+[tool.uv]
+package = false
